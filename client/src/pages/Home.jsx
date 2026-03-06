@@ -19,14 +19,18 @@ function Home() {
       while (step < 3) {
         setLoadStep(step++);
         if (step == 2) {
-          // const response = await fetch("/api/analyze", {
-          //           method: "POST",
-          //           body: JSON.stringify(formData)
-          //         });
-
-          //         const data = await response.json();
-          //         console.log(data);
-          await delay(5000);
+          const responce = await fetch('http://localhost:8000/api/aiExtraction',{
+            method : "POST",
+              headers: {
+    "Content-Type": "application/json" 
+  },
+            body : JSON.stringify(formData)
+          })
+          console.log(responce);
+          
+          // const data = await responce.json()
+          // console.log(data);
+          
         }
         await delay(1000);
       }
